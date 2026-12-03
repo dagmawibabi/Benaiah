@@ -19,7 +19,8 @@ const config = {
 	extensions: ['.svelte', '.md'],
 	preprocess: [vitePreprocess(), mdsvex(mdsvexOptions)],
 	kit: {
-		adapter: adapter()
+		// The adapter only knows Node 18–22 by itself; naming the runtime lets it build on Node 24.
+		adapter: adapter({ runtime: 'nodejs24.x' })
 	}
 };
 
