@@ -21,3 +21,6 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Got Questions pages downloaded by scripts/got-questions-map (large, re-downloadable)
+/data/got-questions-map/site/
