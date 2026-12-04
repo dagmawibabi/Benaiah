@@ -29,12 +29,13 @@ python scripts/got-questions-map/download_site.py data/got-questions-map/gotques
 python scripts/got-questions-map/download_site.py data/got-questions-map/gotquestions-urls-english.txt data/got-questions-map/site
 ```
 
-- The Amharic list takes about 5 minutes. The English list takes several hours, with a one-second pause between pages.
+- The Amharic list takes about 3 minutes. The English list takes under 2 hours. The script sends one request at a time, starts at most two a second, and reuses one connection for every page.
 - **You can stop at any time** (Ctrl+C) and run the same command again later. Pages already in `site/` are skipped, so the download picks up where it stopped.
 - To do a small batch, add `--limit 500` to fetch only 500 new pages.
-- Don't lower `--delay` below 1. The pause keeps the load on the Got Questions server light.
+- Don't lower `--delay` below its default of 0.5 (the seconds between the starts of two requests). It keeps the load on the Got Questions server light.
+- If the server says it's busy, the script slows down by itself, then speeds back up once the server has answered 25 pages in a row without complaint.
 - If the server refuses 15 requests in a row, the script stops on its own. Wait a while before you try again.
-- Every attempt is logged to `data/got-questions-map/site/_download_log.tsv`. Lines that start with `FAIL` are pages that didn't download.
+- Every attempt is logged to `data/got-questions-map/site/_download_log.tsv`. Lines that start with `FAIL` are pages that didn't download. Lines that start with `RETRY` are attempts the script tried again.
 ### 2. Build the graph
 
 ```
