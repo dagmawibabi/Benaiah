@@ -44,8 +44,6 @@
 			loading: 'Loading the map',
 			loadError: "The map data couldn't load. Reload the page to try again.",
 			totals: (a: string, l: string) => `${a} articles and ${l} links.`,
-			partial: (n: string) =>
-				`${n} articles scanned so far, so more connections are still to come.`,
 			inherited: 'Translated articles also connect wherever their English originals do.',
 			credit: 'All articles are written by',
 			independent: "This is an independent map and isn't affiliated with them."
@@ -71,7 +69,6 @@
 			loading: 'ካርታው እየተጫነ ነው',
 			loadError: 'የካርታው መረጃ ሊጫን አልቻለም። እንደገና ለመሞከር ገጹን ያድሱ።',
 			totals: (a: string, l: string) => `${a} ጽሑፎች እና ${l} ግንኙነቶች።`,
-			partial: (n: string) => `እስካሁን ${n} ጽሑፎች ተቃኝተዋል፤ ተጨማሪ ግንኙነቶች ይመጣሉ።`,
 			inherited: 'የተተረጎሙ ጽሑፎች የእንግሊዝኛ ዋና ጽሑፎቻቸው በሚገናኙበት ቦታ ሁሉ ይገናኛሉ።',
 			credit: 'ሁሉም ጽሑፎች የተጻፉት በ',
 			independent: 'ይህ ራሱን የቻለ ካርታ ሲሆን ከእነሱ ጋር ግንኙነት የለውም።'
@@ -325,9 +322,6 @@
 			{#if graph}
 				<p>
 					{t.totals(count(graph.meta.articles), count(graph.meta.links))}
-					{#if graph.meta.scanned > 0 && graph.meta.scanned < graph.meta.articles}
-						{t.partial(count(graph.meta.scanned))}
-					{/if}
 				</p>
 				{#if language !== ENGLISH}<p>{t.inherited}</p>{/if}
 			{/if}
